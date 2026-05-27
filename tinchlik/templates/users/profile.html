@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>{{ profile.name }} | Cabinet</title>
+    <link rel="stylesheet" href="{% static 'css/profile.css' %}">
+    <form method="POST" enctype="multipart/form-data">
+</head>
+
+<body>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="container">
+
+            <!-- LEFT MENU -->
+            <div class="sidebar">
+
+                <div class="avatar">
+
+                    {% if profile.avatar %}
+                    <img src="{{ profile.avatar.url }}" id="avatarPreview">
+                    {% else %}
+                    <img src="{% static 'img/use.png' %}" id="avatarPreview">
+                    {% endif %}
+
+                    <input type="file" name="avatar" id="avatarInput">
+                </div>
+
+                <h2>{{ profile.name }}</h2>
+                <p class="status">🟢 Online</p>
+
+                <a href="/" class="back">⬅ Back to Home</a>
+
+            </div>
+
+            <!-- RIGHT CONTENT -->
+            <div class="content">
+
+                <div class="card">
+                    <h1>Profile Info</h1>
+
+                    <label>Name</label>
+                    <input type="text" name="name" value="{{ profile.name }}">
+
+                    <label>Email</label>
+                    <input type="email" value="{{ user.email }}" disabled>
+
+                    <label>Bio</label>
+                    <textarea name="bio">{{ profile.bio }}</textarea>
+
+                    <button type="submit" class="save">💾 Save</button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </form>
+
+    <script src="{% static 'js/profile.js' %}"></script>
+    <script>
+        document.getElementById("avatarInput").addEventListener("change", function (e) {
+            let reader = new FileReader();
+            reader.onload = function () {
+                document.getElementById("avatarPreview").src = reader.result;
+            }
+            reader.readAsDataURL(e.target.files[0]);
+        });
+    </script>
+</body>
+
+</html>
