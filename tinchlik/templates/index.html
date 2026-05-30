@@ -28,6 +28,21 @@
             {% if user.is_superuser %}
             <a href="/admin/" class="admin-link">⚙ Admin</a>
             {% endif %}
+
+            {% for profile in profiles %}
+
+            <a href="#" class="user-box">
+
+                <img src="{{ profile.avatar.url }}"
+                    class="avatar {% if profile.online %}online{% else %}offline{% endif %}">
+
+                <span>
+                    {{ profile.user.username }}
+                </span>
+
+            </a>
+
+            {% endfor %}
         </div>
 
         <!-- PROFILE MENU -->
@@ -73,10 +88,6 @@
 
             <hr>
 
-            <a href="/">🏠 Home</a>
-            <a href="/news/">📰 News</a>
-            <a href="/chat/">💬 Chat</a>
-            <a href="/profile/">👤 Profile</a>
 
         </div>
 
@@ -87,6 +98,10 @@
             <!-- CREATE POST BOX -->
             <div class="create-post" onclick="openModal()">
                 ✍ Nima yangilik? Post yozing...
+            </div>
+
+            <div class="news-box">
+                <img src="" alt="" class="new">
             </div>
 
 
@@ -154,7 +169,7 @@
 
 
     <!-- ================= FLOAT BUTTON ================= -->
-    <div class="float-btn" onclick="openModal()">➕</div>
+    <div class="float-btn" onclick="openModal()">+</div>
 
 
     <!-- ================= POST MODAL ================= -->
@@ -174,6 +189,10 @@
 
         </div>
 
+    </div>
+
+    <div class="down-box">
+        
     </div>
 
 

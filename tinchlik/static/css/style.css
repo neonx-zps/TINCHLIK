@@ -8,6 +8,8 @@
 
 body {
     background: #f3f6fb;
+    margin: 0;
+    padding: 0;
 }
 
 /* ================= NAVBAR ================= */
@@ -254,15 +256,15 @@ body {
 /* ================= FLOAT BUTTON ================= */
 .float-btn {
     position: fixed;
-    bottom: 20px;
-    right: 20px;
+    bottom: 25px;
+    right: 10px;
 
-    width: 55px;
-    height: 55px;
+    width: 45px;
+    height: 45px;
 
-    background: green;
+    background: aqua;
     color: white;
-    font-size: 30px;
+    font-size: 50px;
 
     border-radius: 50%;
 
@@ -329,19 +331,14 @@ body {
         display: none;
     }
 
-    .nav-links {
-        display: none;
-    }
-
     .create-post {
         font-size: 14px;
     }
 }
 
 .admin-link {
-    color: red;
-    font-weight: bold;
-    position: relative;
+    display: none;
+
 }
 
 .admin-link::after {
@@ -359,3 +356,22 @@ body {
     width: 100%;
 }
 
+.down-box {
+    height: 50px;
+    background: white;
+    flex: 1;
+    box-sizing: border-box;
+    margin: 35px 70px;
+    transition: 0.3s;
+    border-radius: 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    position: sticky;
+    z-index:-9999;
+}
+
+.news-box {
+    background: white;
+    padding: 200px;
+    border-radius: 12px;
+    transition: 0.3s;
+}

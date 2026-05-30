@@ -6,6 +6,7 @@
     <title>{{ profile.name }} | Cabinet</title>
     <link rel="stylesheet" href="{% static 'css/profile.css' %}">
     <form method="POST" enctype="multipart/form-data">
+
 </head>
 
 <body>
@@ -26,7 +27,7 @@
                     <img src="{% static 'img/use.png' %}" id="avatarPreview">
                     {% endif %}
 
-                    <input type="file" name="avatar" id="avatarInput">
+                    <input type="file" name="avatar" accept=".jpg,.jpeg,.png,.webp" id="avatarInput">
                 </div>
 
                 <h2>{{ profile.name }}</h2>
@@ -38,12 +39,16 @@
 
             <!-- RIGHT CONTENT -->
             <div class="content">
+                <form method="POST" enctype="multipart/form-data" id="profileForm"></form>
 
                 <div class="card">
                     <h1>Profile Info</h1>
 
                     <label>Name</label>
+                    {% csrf_token %}
+
                     <input type="text" name="name" value="{{ profile.name }}">
+
 
                     <label>Email</label>
                     <input type="email" value="{{ user.email }}" disabled>
@@ -52,11 +57,12 @@
                     <textarea name="bio">{{ profile.bio }}</textarea>
 
                     <button type="submit" class="save">💾 Save</button>
-                </div>
+    </form>
+    </div>
 
-            </div>
+    </div>
 
-        </div>
+    </div>
 
     </form>
 
@@ -68,6 +74,12 @@
                 document.getElementById("avatarPreview").src = reader.result;
             }
             reader.readAsDataURL(e.target.files[0]);
+        });
+
+        document.getElementById("profileForm").addEventListener("keydown", function (e) {
+            if (e.key === "Enter" && e.target.tagName !== "TEXTAREA") {
+                e.preventDefault();
+            }
         });
     </script>
 </body>

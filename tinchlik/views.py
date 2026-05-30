@@ -8,6 +8,15 @@ from .models import Profile
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect
 from .models import Profile
+from .models import Profile
+from django.shortcuts import render
+
+def index(request):
+    profiles = Profile.objects.all()
+
+    return render(request, 'index.html', {
+        'profiles': profiles
+    })
 
 def profile(request):
 
